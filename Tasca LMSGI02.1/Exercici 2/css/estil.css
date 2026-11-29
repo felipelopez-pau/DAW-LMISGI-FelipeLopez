@@ -1,0 +1,107 @@
+/* Usamos *{box-sizing: border-box;} para que los padding o border
+que utilicemos queden dentro del tamaño del elemento. Así los
+elementos conservan su tamaño evitando que se desborden. */
+
+* {
+    box-sizing: border-box;
+}
+
+/* Definimos la anchura del <header> para que ocupe el 100%.
+Usamos flexbox en <header> (display:flex) para tener en la misma
+linea a los elementos <h1> y <nav>. Usamos justify-content: space-between
+para separar ambos elementos a izquierda y derecha de la página y
+con el align-items los centramos. Aplicamos un padding para
+separar los textos de los bordes y damos color al fondo
+(gris azulado) y texto (blanco) de la cabecera. */
+
+header {
+    width: 100%;
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background-color:  #2c3e50;
+    color: #ffffff;
+}
+/* Al elemento <ul> dentro de <nav> volvemos a usar display:flex
+para alinear los 3 elementos del listado aplicando una separación
+entre ellos para que visualmente no estén pegados. */
+ nav ul {
+    display:flex;
+    gap: 30px;
+ }
+ /* A los elementos <li> dentro de <nav> les quitamos el estilo
+ por defecto desapareciendo así los puntos (viñetas). */
+ nav li {
+    list-style: none;
+ }
+ /* Suprimimos el subrayado por defecto de los enlaces <a> dentro
+ de <nav> y aplicamos color blanco al texto. */
+  nav a {
+     text-decoration: none;
+     color: #ffffff;
+ }
+ /* Usamos :hover para que cambien de color los elementos <a>
+ dentro de <nav> al pasar el ratón por encima de ellos. */
+ nav a:hover {
+    color: #ff7b00;
+ }
+/* Aplicando el flexbox en el <body> podremos poner en linea todos
+los elementos que contenga y con el flex-wrap: wrap permitimos
+que salten de linea. Como previamente definimos que el <header>
+ocupara la anchura máxima (width: 100%), los siguientes elementos
+que hay pasan a la siguiente linea. Al igual que hicimos en el
+<header> con <h1> y <nav>, usamos aquí justify-content: space-between
+para separar los elementos <main> y <aside>. */
+body{
+    display:flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+/* Asignamos a <main> una anchura del 70% dentro del <body>. */
+main {
+    width: 70%;
+}
+/* En todas las cajas <article> dentro de <main> aplicamos un fondo
+blanco. Añadimos borde izquierdo de tipo linea continua y color verde.
+También creamos una sombra casi transparente (abajo e izquierda).
+Además tambien separamos el texto que contienen del borde. */
+main article {
+    background-color: #ffffff;
+    border-left: 4px solid #27ae60;
+    box-shadow: 10px 8px 10px #76767637;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+/* Asignamos a <aside> una anchura del 28% dentro del <body>. Como
+habíamos indicado, al usar justify-content: space-between dentro
+de <body>, <main> quedará a la izquierda y <aside> a la derecha.
+Al ocupar ambos el 70% + 28% de esa linea, el 2% restante queda de 
+espacio entre ambos, dejando la vista más limpia al separar elementos.
+Aplicamos un fondo azul pálido y separación de texto a bordes. */
+aside {
+    width: 28%;
+    background-color: #ecf0f1;
+    padding: 10px;
+}
+/* Aplicamos color verde oscuro al texto <h2> dentro de <aside>. */
+aside h2 {
+    color:#0b4900;
+}
+/* Con ::marker cambiamos el color a verde de las viñetas (puntos) de los
+elementos listado <li> dentro de <aside>. */
+aside li::marker {
+    color: #27ae60;
+}
+/* Dado que previamente habíamos usado flex-wrap: wrap en el <body>
+para que los elementos puedan saltar de linea cuando no quepan en
+la actual, el <main> y <aside> ocupan el 98% de esa linea y definimos
+la anchura de <footer> del 100% este elemento pasa a la siguiente
+linea. Aplicamos un color de texto gris claro, un fondo oscuro 
+gris-azulado y centramos el elemento que contiene, <p> en este caso. */
+ footer {
+    width: 100%;
+    background-color: #2c3e50;
+    color: #bcbcbc;
+    text-align: center;
+ }
